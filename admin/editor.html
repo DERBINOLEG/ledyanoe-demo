@@ -1,0 +1,54 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Визуальный редактор · Демо</title><link rel="stylesheet" href="panel.css"></head><body class="editing">
+<header class="top"><a href="./" class="btn">← В админку</a><h1 id="pageName">Редактор</h1><a id="openSite" class="btn primary" target="_blank" rel="noopener">Открыть витрину ↗</a></header><p class="notice">Демо · Сохранённые изменения видны только в этом браузере.</p>
+<div class="editor-help card">
+  <b>Визуальное редактирование текста и оформления</b>
+  <span>Нажмите на текст в предпросмотре. Можно менять содержание, размер, гарнитуру, цвет, толщину шрифта и выравнивание.</span>
+  <span class="muted">Ctrl+Enter сохраняет текст. Оформление сохраняется отдельной кнопкой и применяется сразу в предпросмотре.</span>
+</div>
+<div class="visual-editor-layout" id="visualEditorRoot">
+  <div class="preview-shell"><iframe id="siteFrame" src="about:blank" title="Предпросмотр сайта"></iframe></div>
+  <aside class="editor-panel card">
+    <div id="emptyState"><b>Выберите текст</b><p class="muted">Кликните по заголовку, описанию, кнопке или подписи в предпросмотре.</p></div>
+    <div id="editState" hidden>
+      <div class="muted" id="editLocation"></div>
+      <label>Текст<textarea id="editValue" rows="7"></textarea></label>
+      <div class="editor-actions">
+        <button class="primary" id="saveText" type="button">Сохранить текст</button>
+        <button id="resetText" type="button">Вернуть исходный текст</button>
+      </div>
+      <hr class="editor-divider">
+      <b class="editor-subtitle">Оформление</b>
+      <div class="style-grid">
+        <label class="full">Шрифт
+          <select id="fontFamily">
+            <option value="">Как в дизайне</option>
+            <option value="Inter, Arial, sans-serif">Inter / Arial</option>
+            <option value="Arial, sans-serif">Arial</option>
+            <option value="Georgia, 'Times New Roman', serif">Georgia</option>
+            <option value="'Times New Roman', Times, serif">Times New Roman</option>
+            <option value="Trebuchet MS, Arial, sans-serif">Trebuchet MS</option>
+            <option value="Verdana, Arial, sans-serif">Verdana</option>
+            <option value="'Courier New', monospace">Courier New</option>
+          </select>
+        </label>
+        <label>Размер, px<input id="fontSize" type="number" min="8" max="120" step="1" placeholder="авто"></label>
+        <label>Толщина шрифта<select id="fontWeight"><option value="">Как в дизайне</option><option value="400">Обычный</option><option value="600">Полужирный</option><option value="800">Жирный</option></select></label>
+        <label>Цвет<input id="fontColor" type="color" value="#ffffff"></label>
+        <label>Начертание<select id="fontStyle"><option value="normal">Обычное</option><option value="italic">Курсив</option></select></label>
+        <label>Выравнивание<select id="textAlign"><option value="left">Слева</option><option value="center">По центру</option><option value="right">Справа</option></select></label>
+        <label>Межстрочный<input id="lineHeight" type="number" min="0.8" max="3" step="0.05" placeholder="авто"></label>
+        <label>Буквы, px<input id="letterSpacing" type="number" min="-3" max="12" step="0.1" placeholder="0"></label>
+      </div>
+      <div class="editor-actions">
+        <button class="primary" id="saveStyle" type="button">Сохранить оформление</button>
+        <button id="resetStyle" type="button">Сбросить оформление</button>
+      </div>
+      <div id="saveStatus" class="muted" style="margin-top:10px"></div>
+    </div>
+  </aside>
+</div>
+<style>
+.editor-help{display:grid;gap:5px;margin-bottom:14px}.visual-editor-layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start}.preview-shell{height:calc(100vh - 155px);min-height:620px;border:1px solid #184b66;border-radius:12px;overflow:hidden;background:#fff}.preview-shell iframe{width:100%;height:100%;border:0;background:#fff}.editor-panel{position:sticky;top:18px}.editor-panel textarea{min-height:150px}.editor-panel p{line-height:1.5}.editor-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.editor-divider{border:0;border-top:1px solid #184b66;margin:16px 0}.editor-subtitle{display:block;margin-bottom:10px}.style-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.style-grid .full{grid-column:1/-1}.style-grid label{margin:0}.style-grid input,.style-grid select{margin-top:4px}.style-grid input[type=color]{height:43px;padding:4px}@media(max-width:1100px){.visual-editor-layout{grid-template-columns:1fr}.preview-shell{height:720px}.editor-panel{position:static}}
+</style>
+
+<script src="../demo.js"></script><script src="editor.js"></script></body></html>

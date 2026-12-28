@@ -4,7 +4,7 @@ const money=n=>Number(n||0).toLocaleString('ru-RU')+' ₽';
 let works=[],typeFilter='all',topic='all',persons='all',geometry='all';
 const cubePortfolioIds=new Set([1,9,18,19,24,26,29,30,31,32,33,36,37,39,48,51,53,54,55,56,59,60,67,68,69,70,73]);
 const cloudPortfolioIds=new Set([15,16,20,21,27,28,40,43,44,63,66]);
-function catalogKind(x){if(x.type==='cube'||x.type==='solid')return x.type;return cubePortfolioIds.has(Number(x.id))?'cube':'solid';}
+function catalogKind(x){if(x.format)return x.format;if(x.type==='cube'||x.type==='solid')return x.type;return cubePortfolioIds.has(Number(x.id))?'cube':'solid';}
 function catalogShapes(x){
   if(x.type==='solid') return [x.geometry||'round'];
   if(catalogKind(x)!=='solid') return [];
@@ -14,7 +14,7 @@ function catalogShapes(x){
 function catalogGeometry(x){return catalogShapes(x)[0]||'none';}
 
 async function loadData(){
-  const portfolioPromise=fetch('content/portfolio.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error();return r.json();}).catch(()=>Array.from({length:73},(_,i)=>({id:i+1,title:`Работа ${String(i+1).padStart(2,'0')}`,description:'Индивидуальное оформление торта-мороженого.',image:`assets/catalog/${String(i+1).padStart(3,'0')}.webp`,category:'Портфолио',tags_topic:[],tags_persons:[],price:0,decor_price:0,volume_ml:0,type:'portfolio',geometry:'none'})));
+  const portfolioPromise=Demo.content('portfolio').then(r=>{if(!r.ok)throw new Error();return r.json();}).catch(()=>Array.from({length:73},(_,i)=>({id:i+1,title:`Работа ${String(i+1).padStart(2,'0')}`,description:'Индивидуальное оформление торта-мороженого.',image:`assets/catalog/${String(i+1).padStart(3,'0')}.webp`,category:'Портфолио',tags_topic:[],tags_persons:[],price:0,decor_price:0,volume_ml:0,type:'portfolio',geometry:'none'})));
   works=await portfolioPromise;
 }
 
@@ -81,16 +81,16 @@ function openItem(item){
     breakdown.append(row('Объём',`${Number(item.volume_ml||0).toLocaleString('ru-RU')} мл`),row('Базовая стоимость',money(item.price)));
     copy.appendChild(breakdown);
     const link=document.createElement('a');link.className='btn neon';
-    if(item.type==='cube'){link.href='index.html#flavors';link.textContent='Выбрать начинку';}
-    else {link.href='index.html#order';link.textContent='Выбрать этот торт';link.addEventListener('click',()=>sessionStorage.setItem('projectDraft',JSON.stringify(draftForProduct(item))));}
+    if(item.type==='cube'){link.href=(Demo.preview?'index.html?preview=1#flavors':'index.html#flavors');link.textContent='Выбрать начинку';}
+    else {link.href=(Demo.preview?'index.html?preview=1#order':'index.html#order');link.textContent='Выбрать этот торт';link.addEventListener('click',()=>sessionStorage.setItem((Demo.preview?'icePreviewDraft':'projectDraft'),JSON.stringify(draftForProduct(item))));}
     copy.appendChild(link);
   } else {
     const breakdown=document.createElement('div');breakdown.className='price-breakdown';
     const row=(a,b)=>{const d=document.createElement('div'),s=document.createElement('span'),v=document.createElement('b');s.textContent=a;v.textContent=b;d.append(s,v);return d};
     const total=Number(item.price||0)+Number(item.decor_price||0);
     breakdown.append(row(item.volume_ml ? `Основа (${Number(item.volume_ml||0).toLocaleString('ru-RU')} мл)` : 'Основа',item.price?money(item.price):'по расчёту'),row('Декор ручной работы',item.decor_price?money(item.decor_price):'по расчёту'),row('Итого',total?money(total):'после согласования'));
-    const link=document.createElement('a');link.className='btn neon';link.href='index.html#order';link.textContent='Хочу похожий дизайн';
-    link.addEventListener('click',()=>sessionStorage.setItem('projectDraft',JSON.stringify({id:item.id,title:item.title,detail:`${item.title}${item.volume_ml ? ' · основа ' + item.volume_ml + ' мл' : ''}`,price:total,config:{kind:'portfolio',product_id:item.id,title:item.title,volume_ml:Number(item.volume_ml||0),base_price:Number(item.price||0),decor_price:Number(item.decor_price||0)}})));
+    const link=document.createElement('a');link.className='btn neon';link.href=(Demo.preview?'index.html?preview=1#order':'index.html#order');link.textContent='Хочу похожий дизайн';
+    link.addEventListener('click',()=>sessionStorage.setItem((Demo.preview?'icePreviewDraft':'projectDraft'),JSON.stringify({id:item.id,title:item.title,detail:`${item.title}${item.volume_ml ? ' · основа ' + item.volume_ml + ' мл' : ''}`,price:total,config:{kind:'portfolio',product_id:item.id,title:item.title,volume_ml:Number(item.volume_ml||0),base_price:Number(item.price||0),decor_price:Number(item.decor_price||0)}})));
     copy.append(breakdown,link);
   }
   modal.classList.add('open');document.body.classList.add('modal-open');

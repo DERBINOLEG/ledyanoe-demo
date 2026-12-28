@@ -111,12 +111,16 @@ $$('.tab').forEach(b => b.addEventListener('click', () => {
 // ---------- dynamic base products ----------
 async function loadBaseProducts() {
   try {
-    const r = await fetch('content/base-products.json', { cache: 'no-store' });
+    const r = await Demo.content('base-products');
     if (!r.ok) throw new Error();
     baseProducts = await r.json();
   } catch (_) { baseProducts = []; }
   cubeProducts = baseProducts.filter(x => x.type === 'cube');
   solidProducts = baseProducts.filter(x => x.type === 'solid');
+  for(const b of $$('.builder-set-btn')){
+    const n=Number(b.dataset.builderSet),item=cubeProducts.find(p=>p.volume_ml===n*125);
+    if(item)b.textContent=item.title+' · '+item.volume_ml+' мл · '+money(item.price);
+  }
   renderCubeProducts();
   selectCubeSet(builderSet);
   selectSolid('round');
@@ -168,7 +172,7 @@ $('#solidToOrder')?.addEventListener('click', () => {
 const baseLabel = title => ({'Фисташка':'Фисташковый','Ваниль':'Ванильный','Шоколад':'Шоколадный'}[title] || title);
 async function loadFlavors() {
   try {
-    const r = await fetch('content/flavors.json', { cache: 'no-store' });
+    const r = await Demo.content('flavors');
     if (!r.ok) throw new Error();
     flavorRows = await r.json();
   } catch (_) {
@@ -196,6 +200,7 @@ function renderFlavorCards() {
     const p = node('p','', [row.base_text, row.filling_text].filter(Boolean).join(' · '));
     const b = node('button','flavor-add','В конструктор →'); b.type='button';
     b.addEventListener('click', () => { const pair=parsePair(row); selectedBase=pair.base; selectedFilling=pair.filling; renderBuilderChoices(); openBuilder(); });
+    if(row.image){const img=node('img','flavor-photo');img.src=row.image;img.alt=row.title;cut.replaceChildren(img);}
     card.append(cut, velour, h, p, b); host.appendChild(card);
   });
 }
@@ -281,7 +286,7 @@ $('#builderDone')?.addEventListener('click', () => {
 const topicNames={girls:'ДЛЯ ДЕВОЧЕК',boys:'ДЛЯ МАЛЬЧИКОВ',teens:'ДЛЯ ПОДРОСТКОВ',adults:'ДЛЯ ВЗРОСЛЫХ',mult:'МУЛЬТ-ТОРТЫ'};
 let activeTopic='all', activePersons='all';
 async function loadPortfolio() {
-  try { const r=await fetch('content/portfolio.json',{cache:'no-store'}); if(!r.ok) throw new Error(); portfolio=await r.json(); }
+  try { const r=await Demo.content('portfolio'); if(!r.ok) throw new Error(); portfolio=await r.json(); }
   catch(_){ portfolio=[]; }
   renderHomeShowcase();
   renderProjects();
@@ -372,7 +377,7 @@ function showReview(i){const slides=$$('.review-slide');if(!slides.length)return
 $('#reviewPrev')?.addEventListener('click',()=>showReview(reviewIndex-1)); $('#reviewNext')?.addEventListener('click',()=>showReview(reviewIndex+1));
 {const track=$('#reviewTrack');let touchX=null;if(track){track.addEventListener('touchstart',e=>{touchX=e.changedTouches[0]?.clientX??null;},{passive:true});track.addEventListener('touchend',e=>{if(touchX===null)return;const dx=(e.changedTouches[0]?.clientX??touchX)-touchX;touchX=null;if(Math.abs(dx)>45)showReview(reviewIndex+(dx<0?1:-1));},{passive:true});}}
 async function loadReviews(){
-  try{const r=await fetch('content/reviews.json',{cache:'no-store'}); if(!r.ok)return; const rows=await r.json(); if(!rows.length)return; const host=$('#reviewTrack');host.replaceChildren(); rows.forEach((r,i)=>{const a=node('article','review-slide'+(i===0?' active':''));const photo=node('div','review-photo');const img=node('img');img.src=r.image||'assets/catalog/011.webp';img.alt='Отзыв '+(r.client_name||'клиента');photo.appendChild(img);const copy=node('div');copy.append(node('div','stars','★'.repeat(Math.max(1,Math.min(5,Number(r.rating)||5)))),node('blockquote','',`«${r.text||''}»`),node('b','',r.client_name||'Клиент'),node('span','',r.occasion||''));a.append(photo,copy);host.appendChild(a);}); reviewIndex=0;}catch(_){}
+  try{const r=await Demo.content('reviews'); if(!r.ok)return; const rows=await r.json(); if(!rows.length){$('#reviews').hidden=true;return;} const host=$('#reviewTrack');host.replaceChildren(); rows.forEach((r,i)=>{const a=node('article','review-slide'+(i===0?' active':''));const photo=node('div','review-photo');const img=node('img');img.src=r.image||'assets/catalog/011.webp';img.alt='Отзыв '+(r.client_name||'клиента');photo.appendChild(img);const copy=node('div');copy.append(node('div','stars','★'.repeat(Math.max(1,Math.min(5,Number(r.rating)||5)))),node('blockquote','',`«${r.text||''}»`),node('b','',r.client_name||'Клиент'),node('span','',r.occasion||''));a.append(photo,copy);host.appendChild(a);}); reviewIndex=0;syncReviewControls();}catch(_){}
 }
 
 // ---------- FAQ smooth open ----------
@@ -395,6 +400,6 @@ $('#phoneInput')?.addEventListener('input',e=>{e.target.value=phoneMaskValue(e.t
 
 // ---------- boot ----------
 drawGuests();
-try{const draft=JSON.parse(sessionStorage.getItem('projectDraft')||'null');if(draft){setOrderSummary(`Проект #${draft.id}`,draft.detail||draft.title,Number(draft.price||0),`Хочу похожий дизайн: ${draft.title}. `,draft.config||{});sessionStorage.removeItem('projectDraft');}}catch(_){}
+try{const draft=JSON.parse(sessionStorage.getItem((Demo.preview?'icePreviewDraft':'projectDraft'))||'null');if(draft){setOrderSummary(`Проект #${draft.id}`,draft.detail||draft.title,Number(draft.price||0),`Хочу похожий дизайн: ${draft.title}. `,draft.config||{});sessionStorage.removeItem((Demo.preview?'icePreviewDraft':'projectDraft'));}}catch(_){}
 syncReviewControls();
 Promise.all([loadBaseProducts(),loadFlavors(),loadPortfolio(),loadReviews()]).catch(()=>{});

@@ -20,6 +20,17 @@
         status.textContent='Выберите дату доставки для проверки заявки.';
         return;
       }
+      if(Demo.preview){
+        try {
+          const id=Demo.addTest(form), order=form.id==='orderForm';
+          const a=document.createElement('a');
+          a.href='admin/#'+(order?'orders':'calls');a.textContent='Открыть в админке →';
+          status.textContent=(order?'Тестовая заявка':'Тестовый звонок')+' №'+id+' · ';
+          status.append(a);
+          form.querySelector('button[type="submit"]').disabled=true;
+        }catch{status.textContent='Не удалось сохранить. Проверьте доступ к хранилищу браузера.'}
+        return;
+      }
       status.textContent='Форма заполнена. В демоверсии данные не отправляются.';
     });
     form.querySelector('button[type="submit"]').disabled=false;
