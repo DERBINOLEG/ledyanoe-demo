@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#020b14">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'self'; base-uri 'none'"><link rel="icon" href="assets/logo.webp"><title>Ледяное блаженство — авторские торты-мороженое</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html#top">
+      <img src="assets/logo.webp" alt="Ледяное блаженство">
+      <span>Авторские торты-мороженое</span>
+    </a>
+    <nav>
+      <a href="catalog.html">Каталог</a>
+      <a href="index.html#exclusive">Эксклюзив</a>
+      <a href="index.html#flavors">Карта начинок</a>
+      <a href="index.html#reviews">Счастливые моменты</a>
+    </nav>
+    <div class="header-actions">
+      
+      
+      <span class="demo-label">Демоверсия</span>
+      <button class="btn neon small-btn" type="button" data-callback-open data-setting-text="callback_label">Заказать звонок</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-stage">
+    <div class="hero-copy">
+      <span class="eyebrow">ПРЕМИАЛЬНЫЕ ТОРТЫ-МОРОЖЕНОЕ</span>
+      <h1 data-setting-text="hero_title">Торты-мороженое, которые меняют правила праздника</h1>
+      <p data-setting-text="hero_text">Порционные кубики и классические торты из пломбира с начинкой внутри.</p>
+    </div>
+
+    <div class="hero-cake" aria-label="Пример торта-конструктора">
+      <div class="floor-shadow"></div>
+      <picture class="hero-ice-picture">
+        <img src="assets/hero/hero-cake.png" alt="Синий многоярусный торт-мороженое из порционных кубиков">
+      </picture>
+    </div>
+
+    <div class="phone-reel">
+      <div class="phone-frame">
+        <video id="heroVideo" src="assets/hero.mp4" autoplay loop muted playsinline preload="metadata"></video>
+        <button class="sound-btn" id="soundOpen" type="button"><span>▶</span> Смотреть со звуком</button>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <a class="btn neon" href="catalog.html">Смотреть каталог</a>
+      <button class="btn ghost" id="openBuilderHero" type="button">Собрать свой вкус</button>
+    </div>
+
+    <div class="hero-facts">
+      <div><i aria-hidden="true">◇</i><b>125 мл</b><span>одна порция кубика</span></div>
+      <div><i aria-hidden="true">◫</i><b>2 формата</b><span>кубики и цельные торты</span></div>
+      <div><i aria-hidden="true">✦</i><b>Под заказ</b><span>тема, цвет и оформление</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section preview" id="works">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="eyebrow">ПРИМЕРЫ РАБОТ</span><h2>ВЫБЕРИТЕ СВОЙ ТОРТ</h2></div>
+      <p>Посмотрите примеры наших работ и выберите понравившееся оформление. Любой проект можно использовать как основу для индивидуального дизайна.</p>
+    </div>
+    <div class="home-showcase mobile-swipe" id="homeShowcase" aria-live="polite">
+      <p class="loading-note">Загружаем избранные работы…</p>
+    </div>
+    <div class="catalog-cta"><a class="btn outline" href="catalog.html">Смотреть все 73 работы →</a></div>
+  </div>
+</section>
+
+<section id="calc" class="calc">
+  <div class="wrap calc-grid">
+    <div>
+      <span class="eyebrow">БЫСТРЫЙ РАСЧЁТ</span>
+      <h2>Сколько мороженого<br>нужно на праздник?</h2>
+      <p>Для предварительного расчёта ориентируемся на <b>125 мл на одного гостя</b>. Укажите количество гостей — мы подскажем подходящий объём.</p>
+    </div>
+    <div class="calc-card glow-card">
+      <div class="counter-row"><span>Количество гостей</span><div class="counter"><button id="minus" type="button">−</button><strong id="guests">12</strong><button id="plus" type="button">+</button></div></div>
+      <div class="result"><span>Ориентировочный объём</span><b id="volume">1 500 мл</b></div>
+      <button class="btn neon" id="discussVolume" type="button">Обсудить объём</button>
+    </div>
+  </div>
+</section>
+
+<section id="base" class="section base-section">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="eyebrow">БАЗОВЫЕ ФОРМЫ</span><h2>Выберите формат<br>торта</h2></div>
+      <p>Выберите порционный сет или цельный торт. Размер, вкус и оформление можно указать в заявке.</p>
+    </div>
+    <div class="product-tabs" role="tablist" aria-label="Формат торта">
+      <button class="tab active" data-tab="cubes" type="button">Торты-кубики</button>
+      <button class="tab" data-tab="solid" type="button">Цельные торты</button>
+    </div>
+    <div class="product-panel active" id="tab-cubes">
+      <div class="product-visual floating-product"><img id="cubeProductImg" src="assets/hero/hero-cake.webp" alt="Порционный торт из кубиков"></div>
+      <div class="product-info">
+        <span class="eyebrow">ПОРЦИОННЫЙ ФОРМАТ</span><h3>Каждому гостю —<br>своя порция 125 мл</h3>
+        <p>Кубики не нужно разрезать: каждый гость берёт свою порцию. Калькулятор выше автоматически подбирает ближайший базовый сет.</p>
+        <div class="size-switch" id="cubeOptions"><button class="size-option active" data-set="9" type="button"><b>9 кубиков</b><span>1125 мл</span><strong>4 500 ₽</strong></button><button class="size-option" data-set="16" type="button"><b>16 кубиков</b><span>2000 мл</span><strong>8 000 ₽</strong></button></div>
+        <button class="btn neon" id="openBuilder" type="button">Выбрать начинку</button>
+      </div>
+    </div>
+    <div class="product-panel" id="tab-solid">
+      <div class="product-visual floating-product"><img id="solidProductImg" src="assets/round-cake.webp" alt="Цельный торт-мороженое"></div>
+      <div class="product-info">
+        <span class="eyebrow">ЦЕЛЬНЫЙ ТОРТ</span><h3 id="solidTitle">Классический круглый</h3><p id="solidDescription">Цельный торт-мороженое классической формы.</p>
+        <div class="geometry-switch" id="geometrySwitch"><button class="geometry-option active" data-geometry="round" type="button">Классический круглый</button><button class="geometry-option" data-geometry="cloud" type="button">Облако</button></div>
+        <div class="round-price"><span id="solidVolume">1000 мл</span><b id="solidPrice">2 900 ₽</b></div>
+        <label class="check-line"><input id="velourCheck" type="checkbox"> <span>Покрыть шоколадным велюром <small>входит в базовую стоимость</small></span></label>
+        <button class="btn neon" id="solidToOrder" type="button">Выбрать этот торт</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="flavors" class="section flavors-section">
+  <div class="wrap"><div class="section-head"><div><span class="eyebrow">КАРТА НАЧИНОК</span><h2>Сердце каждого<br>кубика — внутри</h2></div><p>Попробуйте одно сочетание или соберите сет с разными вкусами для каждого гостя.</p></div>
+    <div class="flavor-row mobile-swipe" id="flavorRow"><article class="flavor-card"><h3>Загружаем начинки…</h3></article></div>
+  </div>
+</section>
+
+<section id="exclusive" class="section exclusive-section">
+  <div class="wrap">
+    <div class="section-head"><div><span class="eyebrow">ЭКСКЛЮЗИВ ПОД ЗАКАЗ</span><h2>Сложные проекты,<br>которые делают под вас</h2></div><p>Выберите тематику и масштаб праздника. Фильтры пересекаются и работают без перезагрузки страницы.</p></div>
+    <div class="portfolio-filter-block">
+      <div class="filter-label">Тематика</div><div class="filter-scroll" id="topicFilters"><button class="filter-chip active" data-filter-topic="all">Все</button><button class="filter-chip" data-filter-topic="girls">Для девочек</button><button class="filter-chip" data-filter-topic="boys">Для мальчиков</button><button class="filter-chip" data-filter-topic="teens">Для подростков</button><button class="filter-chip" data-filter-topic="adults">Для взрослых / Боссу</button><button class="filter-chip" data-filter-topic="mult">Мульт-торты</button></div>
+      <div class="filter-label">Персоны</div><div class="filter-scroll" id="personsFilters"><button class="filter-chip active" data-filter-persons="all">Все</button><button class="filter-chip" data-filter-persons="under8">До 8</button><button class="filter-chip" data-filter-persons="9to15">9–15</button><button class="filter-chip" data-filter-persons="16to25">16–25</button><button class="filter-chip" data-filter-persons="over25">25+</button></div>
+    </div>
+    <div class="project-gallery mobile-swipe" id="projectGallery"><p class="loading-note">Загружаем портфолио…</p></div>
+    <div class="catalog-cta"><a class="btn outline arrow-link" href="catalog.html"><span>Смотреть все 73 работы</span><i>→</i></a></div>
+  </div>
+</section>
+
+<section id="reviews" class="reviews-section">
+  <div class="wrap reviews-grid"><div class="review-slider"><div class="review-top"><span class="eyebrow">СЧАСТЛИВЫЕ МОМЕНТЫ</span><div class="review-arrows"><button id="reviewPrev" type="button" aria-label="Предыдущий отзыв">←</button><button id="reviewNext" type="button" aria-label="Следующий отзыв">→</button></div></div><div class="review-track" id="reviewTrack"><article class="review-slide active"><div class="review-photo"><img src="assets/catalog/011.webp" alt="Торт для детского праздника"></div><div><div class="stars">★★★★★</div><blockquote>«Переживала больше всего за доставку в такую жару! Но торт приехал идеально твёрдым. Формат кубиков — это лучшее решение: дети разобрали их без ножей и тарелок!»</blockquote><b>Ольга</b><span>День рождения дочки</span></div></article></div></div><aside class="review-banner"><span class="eyebrow">ДОВЕРИЕ</span><h2>Счастливые<br>праздники</h2><p>Истории и фотографии с праздников наших клиентов.</p><a class="btn outline light" href="#exclusive">Смотреть все работы</a></aside></div>
+</section>
+
+<section class="section delivery-section" id="delivery">
+  <div class="wrap delivery-grid">
+    <div>
+      <span class="eyebrow">ДОСТАВКА</span><h2 data-setting-text="delivery_title">Как сохраняем идеальный холод</h2>
+      <p data-setting-text="delivery_text">Для каждого заказа подбираем подходящую термоупаковку и охлаждение.</p>
+    </div>
+    <div class="delivery-cards">
+      <article><span class="delivery-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 8h18l-2 8H17l-2-8Zm3 12h12l-2 20h-8l-2-20Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 16h24" stroke="currentColor" stroke-width="2.5"/></svg></span><div><h3>Малые и средние заказы</h3><p>Плотный термопакет и замороженный лёд для цельных тортов и небольших сетов кубиков. Удобно везти в машине или нести в руках.</p></div></article>
+      <article><span class="delivery-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 35h28v7H10zM13 25h22v10H13zM17 15h14v10H17z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 15V9m8 6V9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span><div><h3>Крупные проекты</h3><p>Профессиональные термосумки и хладогенераторы глубокой заморозки для сложных многоярусных конструкций.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <div class="wrap faq-grid"><div><span class="eyebrow">FAQ</span><h2>Перед заказом</h2><p>Ответы на основные вопросы о выборе торта, начинках, оформлении, доставке и хранении.</p></div><div class="faq-list">
+    <details open><summary>Можно смешивать вкусы в одном сете?</summary><div class="faq-answer"><p>Да. В конструкторе включите «Разные вкусы в один сет» и назначьте сочетание каждому кубику отдельно.</p></div></details>
+    <details><summary>Как рассчитывается объём?</summary><div class="faq-answer"><p>Мы измеряем торты в миллилитрах, так как натуральный пломбир имеет воздушную текстуру и разный вес в зависимости от вкуса. 1 порционный кубик — фиксированные 125 мл. Укажите количество гостей в калькуляторе выше, и сайт сам подберёт нужный сет.</p></div></details>
+    <details><summary>Какие базовые форматы доступны?</summary><div class="faq-answer"><p>Вам доступны цельные торты от 1000 мл и порционные торты-конструкторы из кубиков: базовые сеты на 9 и 16 порций.</p></div></details>
+    <details><summary>Можно заказать индивидуальный декор?</summary><div class="faq-answer"><p>Да. В базовую стоимость входит покрытие премиальным шоколадным велюром. Сложный тематический декор — фигуры, печать и топперы — рассчитывается индивидуально под концепцию праздника.</p></div></details>
+  </div></div>
+</section>
+
+<section id="order" class="order">
+  <div class="wrap order-grid">
+    <div>
+      <span class="eyebrow">ФИНАЛЬНАЯ ЗАЯВКА</span><h2>Расскажите,<br>какой торт нужен</h2>
+      <p>Укажите формат, количество гостей, дату праздника и ваши пожелания. В демоверсии можно проверить заявку без отправки.</p>
+      <div class="order-summary" id="orderSummary"><b>Заказ ещё не собран</b><span>Выберите базовый формат или откройте конструктор.</span></div>
+    </div>
+    <form autocomplete="off" id="orderForm">
+      <div class="two"><label>Имя<input name="name" required maxlength="80" autocomplete="off" placeholder="Ваше имя"></label><label>Телефон<input name="phone" id="phoneInput" inputmode="tel" required maxlength="18" autocomplete="off" placeholder="+7 (___) ___-__-__"></label></div>
+      <div class="two"><label>Дата доставки<div class="date-picker" id="datePicker"><input name="delivery_date" id="deliveryDate" type="text" inputmode="none" readonly required placeholder="Выберите дату" aria-haspopup="dialog" aria-expanded="false"><button class="date-picker-open" id="datePickerOpen" type="button" aria-label="Открыть календарь">▣</button><div class="date-popover" id="datePopover" hidden><div class="date-head"><button type="button" id="datePrev" aria-label="Предыдущий месяц">←</button><b id="dateMonth"></b><button type="button" id="dateNext" aria-label="Следующий месяц">→</button></div><div class="date-week"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div class="date-days" id="dateDays"></div></div></div></label><label>Время доставки<select name="delivery_time" id="timeSelect" required></select></label></div>
+      <div class="two"><label>Количество гостей<input name="guests" id="formGuests" type="number" min="1" max="300" value="12"></label><label>Повод<select name="occasion"><option>День рождения</option><option>Детский праздник</option><option>Выпускной</option><option>Корпоратив</option><option>Другое</option></select></label></div>
+      <label>Идея / комментарий<textarea name="comment" id="orderComment" maxlength="2000" placeholder="Тема, цвета, надпись, референсы и другие пожелания"></textarea></label>
+      <input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="warning"><b>Важно:</b> до момента подачи торт необходимо хранить в морозильной камере. Подробную инструкцию по хранению и транспортировке вы получите вместе с заказом.</div>
+      <button class="btn neon" type="submit" disabled>Проверить заявку</button><small role="status" id="formStatus">Демоверсия · Заявка не отправляется</small>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap footer">
+    <img src="assets/logo.webp" alt="Ледяное блаженство">
+    <div><b>Ледяное блаженство</b><span>Авторские торты-мороженое</span></div>
+    <nav><a href="catalog.html">Каталог</a><a href="#delivery">Доставка</a><a href="#faq">FAQ</a></nav><div class="footer-social"></div>
+  </div>
+</footer>
+
+<a class="mobile-sticky btn neon" href="#order">Заказать торт</a>
+
+<!-- Video popup -->
+<div class="overlay" id="videoModal" aria-hidden="true">
+  <div class="video-popup">
+    <button class="overlay-close" data-close="videoModal" type="button">×</button>
+    <video id="videoPopup" src="assets/hero.mp4" controls playsinline></video>
+  </div>
+</div>
+
+<!-- Work/project popup -->
+<div class="overlay" id="workModal" aria-hidden="true">
+  <div class="work-popup">
+    <button class="overlay-close" data-close="workModal" type="button">×</button>
+    <div class="work-popup-media"><img id="workImg" alt="Пример работы"></div>
+    <div class="work-popup-copy" id="workCopy"></div>
+  </div>
+</div>
+
+
+<!-- Callback popup -->
+<div class="overlay" id="callbackModal" aria-hidden="true"><div class="callback-popup"><button class="overlay-close" data-close="callbackModal" type="button">×</button><span class="eyebrow">ОБРАТНЫЙ ЗВОНОК</span><h2>Перезвоним и всё обсудим</h2><p>Демоверсия. Запрос на звонок не отправляется.</p><form autocomplete="off" id="callbackForm"><label>Имя<input name="name" required maxlength="80" autocomplete="off" placeholder="Ваше имя"></label><label>Телефон<input name="phone" id="callbackPhone" required maxlength="18" inputmode="tel" autocomplete="off" placeholder="+7 (___) ___-__-__"></label><input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn neon" type="submit" disabled>Проверить форму</button><small role="status" id="callbackStatus"></small></form></div></div>
+
+<!-- Review photo popup -->
+<div class="overlay" id="reviewPhotoModal" aria-hidden="true"><div class="photo-popup"><button class="overlay-close" data-close="reviewPhotoModal" type="button">×</button><img id="reviewPhotoFull" alt="Фотография из отзыва"></div></div>
+
+<!-- Order success popup -->
+
+<!-- Configurator -->
+<div class="overlay" id="builderModal" aria-hidden="true"><div class="builder"><button class="overlay-close" data-close="builderModal" type="button">×</button><div class="builder-head"><span class="eyebrow">КОНСТРУКТОР КУБИКОВ</span><h2>Соберите свой вкус</h2><p>Сначала выберите основу и начинку. Для смешанного сета можно назначить сочетание каждому кубику.</p></div>
+  <div class="builder-layout"><div>
+    <div class="builder-set"><span>Размер сета</span><button class="builder-set-btn active" data-builder-set="9" type="button">9 кубиков · 1125 мл · 4 500 ₽</button><button class="builder-set-btn" data-builder-set="16" type="button">16 кубиков · 2000 мл · 8 000 ₽</button></div>
+    <div class="builder-steps"><fieldset><legend>1. Основа пломбира</legend><div class="choice-grid" id="baseChoices"></div></fieldset><fieldset><legend>2. Внутренняя начинка</legend><div class="choice-grid" id="fillingChoices"></div></fieldset></div>
+    <div class="flavor-preview" id="flavorPreview"><div class="preview-cube"><img id="flavorPreviewImg" alt="Разрез выбранного вкуса" hidden></div><div><b id="previewFlavor">Выберите сочетание</b><span>Изменение вкуса показывается плавно.</span></div></div>
+    <label class="check-line mix-toggle"><input id="mixedSetCheck" type="checkbox"> <span>Разные вкусы в один сет</span></label>
+    <div class="cube-matrix-wrap" id="cubeMatrixWrap" hidden><p>Выберите основу и начинку выше, затем нажимайте на кубики, чтобы назначить им это сочетание.</p><div class="cube-matrix" id="cubeMatrix"></div></div>
+  </div><aside class="builder-summary"><span>Сет</span><strong id="builderSetSummary">9 кубиков</strong><div class="builder-price"><span>Предварительно</span><b id="builderPrice">4 500 ₽</b></div><label>Декор<select id="decorSelect"><option value="Минимализм" data-price="0">Минимализм · +0 ₽</option><option value="Праздничный с ягодами" data-price="1500">Праздничный · +1 500 ₽</option><option value="Индивидуальный тематический" data-price="0">Индивидуальный · расчёт отдельно</option></select></label><button class="btn neon" id="builderDone" type="button">Добавить в заявку</button><small id="builderHint"></small></aside></div>
+</div></div>
+
+
+<script src="shared-ui.js"></script>
+<script src="app.js"></script>
+</body></html>

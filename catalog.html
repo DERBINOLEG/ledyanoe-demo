@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#020b14"><meta name="robots" content="noindex,nofollow,noarchive"><meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'self'; base-uri 'none'"><link rel="icon" href="assets/logo.webp"><title>Каталог — Ледяное блаженство</title><link rel="stylesheet" href="style.css"></head>
+<body class="catalog-page">
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html#top">
+      <img src="assets/logo.webp" alt="Ледяное блаженство">
+      <span>Авторские торты-мороженое</span>
+    </a>
+    <nav>
+      <a href="catalog.html">Каталог</a>
+      <a href="index.html#exclusive">Эксклюзив</a>
+      <a href="index.html#flavors">Карта начинок</a>
+      <a href="index.html#reviews">Счастливые моменты</a>
+    </nav>
+    <div class="header-actions">
+      
+      
+      <span class="demo-label">Демоверсия</span>
+      <button class="btn neon small-btn" type="button" data-callback-open data-setting-text="callback_label">Заказать звонок</button>
+    </div>
+  </div>
+</header>
+<main>
+<section class="catalog-hero"><div class="wrap catalog-hero-grid"><div><span class="eyebrow">КАТАЛОГ</span><h1>Выберите свой<br>торт</h1></div><p>В каталоге 73 примера выполненных работ. Сначала выберите тип, затем используйте подходящие фильтры.</p></div></section>
+<section class="section catalog-wall-section"><div class="wrap">
+
+<div class="portfolio-filter-block catalog-filters">
+<div class="filter-label">Тип</div><div class="filter-scroll" id="typeFilters"><button class="filter-chip active" data-filter-type="all">Все</button><button class="filter-chip" data-filter-type="cube">Торты-кубики</button><button class="filter-chip" data-filter-type="solid">Цельные торты</button></div>
+<div class="filter-label" id="topicFilterLabel">Тематика</div><div class="filter-scroll" id="topicFilters"><button class="filter-chip active" data-filter-topic="all">Все</button><button class="filter-chip" data-filter-topic="girls">Для девочек</button><button class="filter-chip" data-filter-topic="boys">Для мальчиков</button><button class="filter-chip" data-filter-topic="teens">Для подростков</button><button class="filter-chip" data-filter-topic="adults">Для взрослых / Боссу</button><button class="filter-chip" data-filter-topic="mult">Мульт-торты</button></div>
+<div class="filter-label" id="personsFilterLabel">Персоны</div><div class="filter-scroll" id="personsFilters"><button class="filter-chip active" data-filter-persons="all">Все</button><button class="filter-chip" data-filter-persons="under8">До 8</button><button class="filter-chip" data-filter-persons="9to15">9–15</button><button class="filter-chip" data-filter-persons="16to25">16–25</button><button class="filter-chip" data-filter-persons="over25">25+</button></div>
+<div class="filter-label" id="geometryFilterLabel" hidden>Формовые</div><div class="filter-scroll" id="geometryFilters" hidden><button class="filter-chip active" data-filter-geometry="all">Все</button><button class="filter-chip" data-filter-geometry="round">Круглый</button><button class="filter-chip" data-filter-geometry="heart">Сердце</button><button class="filter-chip" data-filter-geometry="cloud">Облако</button></div>
+</div><div class="catalog-wall" id="catalogWall"></div></div></section>
+<section class="catalog-bottom"><div class="wrap catalog-bottom-grid"><div><span class="eyebrow">СВОЯ ИДЕЯ</span><h2>Не нашли нужную тему?</h2><p>Можно использовать любую работу как ориентир или описать собственную задумку.</p></div><a class="btn neon" href="index.html#order">Обсудить свой торт</a></div></section>
+</main>
+<footer><div class="wrap footer"><img src="assets/logo.webp" alt="Ледяное блаженство"><div><b>Ледяное блаженство</b><span>Каталог реальных работ</span></div><nav><a href="index.html">На главную</a></nav><div class="footer-social"></div></div></footer>
+<a class="mobile-sticky catalog-mobile-sticky btn neon" href="index.html#order">Обсудить выбранный торт</a>
+<div class="overlay" id="callbackModal" aria-hidden="true"><div class="callback-popup"><button class="overlay-close" data-close="callbackModal" type="button">×</button><span class="eyebrow">ОБРАТНЫЙ ЗВОНОК</span><h2>Перезвоним и всё обсудим</h2><p>Демоверсия. Запрос на звонок не отправляется.</p><form autocomplete="off" id="callbackForm"><label>Имя<input name="name" required maxlength="80" autocomplete="off" placeholder="Ваше имя"></label><label>Телефон<input name="phone" id="callbackPhone" required maxlength="18" inputmode="tel" autocomplete="off" placeholder="+7 (___) ___-__-__"></label><input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn neon" type="submit" disabled>Проверить форму</button><small role="status" id="callbackStatus"></small></form></div></div>
+<div class="overlay" id="workModal"><div class="work-popup"><button class="overlay-close" data-close="workModal" type="button">×</button><div class="work-popup-media"><img id="workImg" alt="Пример работы"></div><div class="work-popup-copy" id="workCopy"><span class="eyebrow">ПРИМЕР РАБОТЫ</span><h2>Хотите похожий дизайн?</h2><p>Используем эту работу как референс и обсудим ваш вариант.</p><a class="btn neon" href="index.html#order">Хочу похожий</a></div></div></div>
+<script src="shared-ui.js"></script><script src="catalog.js"></script></body></html>
